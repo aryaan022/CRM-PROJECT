@@ -2,16 +2,16 @@ import { DataTypes, Model } from 'sequelize';
 import { sequelize } from '../config/db';
 
 export class ChallanItem extends Model {
-  public id!: number;
-  public challanId!: number;
-  public productId!: number;
-  public productName!: string;
-  public sku!: string;
-  public unitPrice!: number;
-  public quantity!: number;
-  public subtotal!: number;
-  public readonly createdAt!: Date;
-  public readonly updatedAt!: Date;
+  declare id: number;
+  declare challanId: number;
+  declare productId: number;
+  declare productName: string;
+  declare sku: string;
+  declare unitPrice: number;
+  declare quantity: number;
+  declare subtotal: number;
+  declare readonly createdAt: Date;
+  declare readonly updatedAt: Date;
 }
 
 ChallanItem.init(

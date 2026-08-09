@@ -2,17 +2,17 @@ import { DataTypes, Model } from 'sequelize';
 import { sequelize } from '../config/db';
 
 export class Challan extends Model {
-  public id!: number;
-  public challanNumber!: string;
-  public customerId!: number;
-  public totalQuantity!: number;
-  public totalAmount!: number;
-  public status!: 'Draft' | 'Confirmed' | 'Cancelled';
-  public createdBy!: number;
-  public confirmedBy!: number | null;
-  public confirmedAt!: Date | null;
-  public readonly createdAt!: Date;
-  public readonly updatedAt!: Date;
+  declare id: number;
+  declare challanNumber: string;
+  declare customerId: number;
+  declare totalQuantity: number;
+  declare totalAmount: number;
+  declare status: 'Draft' | 'Confirmed' | 'Cancelled';
+  declare createdBy: number;
+  declare confirmedBy: number | null;
+  declare confirmedAt: Date | null;
+  declare readonly createdAt: Date;
+  declare readonly updatedAt: Date;
 }
 
 Challan.init(

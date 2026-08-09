@@ -2,13 +2,13 @@ import { DataTypes, Model } from 'sequelize';
 import { sequelize } from '../config/db';
 
 export class User extends Model {
-  public id!: number;
-  public username!: string;
-  public email!: string;
-  public password!: string;
-  public role!: 'Admin' | 'Sales' | 'Warehouse' | 'Accounts';
-  public readonly createdAt!: Date;
-  public readonly updatedAt!: Date;
+  declare id: number;
+  declare username: string;
+  declare email: string;
+  declare password: string;
+  declare role: 'Admin' | 'Sales' | 'Warehouse' | 'Accounts';
+  declare readonly createdAt: Date;
+  declare readonly updatedAt: Date;
 }
 
 User.init(

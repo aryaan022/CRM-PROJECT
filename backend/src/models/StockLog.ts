@@ -2,16 +2,16 @@ import { DataTypes, Model } from 'sequelize';
 import { sequelize } from '../config/db';
 
 export class StockLog extends Model {
-  public id!: number;
-  public productId!: number;
-  public quantityChanged!: number;
-  public movementType!: 'IN' | 'OUT';
-  public reason!: string;
-  public referenceType!: string | null;
-  public referenceId!: string | null;
-  public createdBy!: number | null;
-  public readonly createdAt!: Date;
-  public readonly updatedAt!: Date;
+  declare id: number;
+  declare productId: number;
+  declare quantityChanged: number;
+  declare movementType: 'IN' | 'OUT';
+  declare reason: string;
+  declare referenceType: string | null;
+  declare referenceId: string | null;
+  declare createdBy: number | null;
+  declare readonly createdAt: Date;
+  declare readonly updatedAt: Date;
 }
 
 StockLog.init(

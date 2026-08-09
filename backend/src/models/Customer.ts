@@ -2,19 +2,19 @@ import { DataTypes, Model } from 'sequelize';
 import { sequelize } from '../config/db';
 
 export class Customer extends Model {
-  public id!: number;
-  public name!: string;
-  public mobile!: string;
-  public email!: string;
-  public businessName!: string;
-  public gstNumber!: string | null;
-  public customerType!: 'Retail' | 'Wholesale' | 'Distributor';
-  public address!: string;
-  public status!: 'Lead' | 'Active' | 'Inactive';
-  public followUpDate!: Date | null;
-  public notes!: string | null;
-  public readonly createdAt!: Date;
-  public readonly updatedAt!: Date;
+  declare id: number;
+  declare name: string;
+  declare mobile: string;
+  declare email: string;
+  declare businessName: string;
+  declare gstNumber: string | null;
+  declare customerType: 'Retail' | 'Wholesale' | 'Distributor';
+  declare address: string;
+  declare status: 'Lead' | 'Active' | 'Inactive';
+  declare followUpDate: string | null; // Date as string from SQL
+  declare notes: string | null;
+  declare readonly createdAt: Date;
+  declare readonly updatedAt: Date;
 }
 
 Customer.init(

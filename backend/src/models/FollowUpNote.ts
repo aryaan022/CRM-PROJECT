@@ -2,12 +2,12 @@ import { DataTypes, Model } from 'sequelize';
 import { sequelize } from '../config/db';
 
 export class FollowUpNote extends Model {
-  public id!: number;
-  public customerId!: number;
-  public note!: string;
-  public createdBy!: number | null;
-  public readonly createdAt!: Date;
-  public readonly updatedAt!: Date;
+  declare id: number;
+  declare customerId: number;
+  declare note: string;
+  declare createdBy: number | null;
+  declare readonly createdAt: Date;
+  declare readonly updatedAt: Date;
 }
 
 FollowUpNote.init(
