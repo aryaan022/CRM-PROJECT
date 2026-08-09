@@ -25,6 +25,7 @@ interface DashboardMetrics {
 }
 
 export const Dashboard: React.FC = () => {
+  const { user } = useAuth();
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -61,11 +62,15 @@ export const Dashboard: React.FC = () => {
   }
 
   const { actionRequired } = metrics;
+  
+  const showStockAlerts = ['Admin', 'Warehouse'].includes(user?.role || '');
+  const showFollowUpAlerts = ['Admin', 'Sales'].includes(user?.role || '');
+  const showDraftChallanAlerts = ['Admin', 'Sales', 'Accounts'].includes(user?.role || '');
+
   const hasActionItems = 
-    actionRequired.criticallyLow > 0 || 
-    actionRequired.lowStock > 0 || 
-    actionRequired.followUpsToday > 0 || 
-    actionRequired.draftChallans > 0;
+    (showStockAlerts && (actionRequired.criticallyLow > 0 || actionRequired.lowStock > 0)) || 
+    (showFollowUpAlerts && actionRequired.followUpsToday > 0) || 
+    (showDraftChallanAlerts && actionRequired.draftChallans > 0);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
@@ -115,7 +120,7 @@ export const Dashboard: React.FC = () => {
           </div>
           
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            {actionRequired.criticallyLow > 0 && (
+            {showStockAlerts && actionRequired.criticallyLow > 0 && (
               <div className="alert alert-danger" style={{ padding: '14px', borderRadius: 'var(--radius-sm)' }}>
                 <AlertOctagon size={18} style={{ marginTop: '2px', flexShrink: 0 }} />
                 <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
@@ -130,7 +135,7 @@ export const Dashboard: React.FC = () => {
               </div>
             )}
 
-            {actionRequired.lowStock > 0 && (
+            {showStockAlerts && actionRequired.lowStock > 0 && (
               <div className="alert alert-warning" style={{ padding: '14px', borderRadius: 'var(--radius-sm)' }}>
                 <AlertTriangle size={18} style={{ marginTop: '2px', flexShrink: 0 }} />
                 <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
@@ -145,7 +150,7 @@ export const Dashboard: React.FC = () => {
               </div>
             )}
 
-            {actionRequired.followUpsToday > 0 && (
+            {showFollowUpAlerts && actionRequired.followUpsToday > 0 && (
               <div className="alert alert-info" style={{ padding: '14px', borderRadius: 'var(--radius-sm)' }}>
                 <Calendar size={18} style={{ marginTop: '2px', flexShrink: 0 }} />
                 <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
@@ -160,7 +165,7 @@ export const Dashboard: React.FC = () => {
               </div>
             )}
 
-            {actionRequired.draftChallans > 0 && (
+            {showDraftChallanAlerts && actionRequired.draftChallans > 0 && (
               <div className="alert alert-info" style={{ padding: '14px', borderRadius: 'var(--radius-sm)', backgroundColor: 'hsl(220, 20%, 94%)', borderColor: 'var(--border)', color: 'var(--text-main)' }}>
                 <FileText size={18} style={{ marginTop: '2px', flexShrink: 0, color: 'var(--text-muted)' }} />
                 <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
