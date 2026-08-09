@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { apiRequest } from '../context/AuthContext';
+import { apiRequest, useAuth } from '../context/AuthContext';
 import { 
   Users, 
   Package, 
